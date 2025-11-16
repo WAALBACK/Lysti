@@ -1,0 +1,47 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Users can only access their own files
+    match /users/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // OCR screenshots with additional validation
+    match /users/{userId}/ocr/{fileName} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.size < 10 * 1024 * 1024 // 10MB limit
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Screenshot uploads for competitor analysis
+    match /users/{userId}/screenshots/{fileName} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.size < 10 * 1024 * 1024 // 10MB limit
+        && request.resource.contentType.matches('image/(png|jpg|jpeg|gif|webp)');
+    }
+
+    // Export files (PDF, Excel)
+    match /users/{userId}/exports/{fileName} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.size < 50 * 1024 * 1024 // 50MB limit
+        && (request.resource.contentType.matches('application/pdf')
+            || request.resource.contentType.matches('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+            || request.resource.contentType.matches('application/vnd.ms-excel'));
+    }
+
+    // Public assets (if any)
+    match /public/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && hasAdminRole();
+    }
+
+    // Helper function to check admin role
+    function hasAdminRole() {
+      return firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)/profile/data)
+        && get(/databases/(default)/documents/users/$(request.auth.uid)/profile/data).data.role == 'admin';
+    }
+  }
+}

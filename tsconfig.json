@@ -1,0 +1,83 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": false,
+    "noEmit": true,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noImplicitReturns": false,
+    "types": [
+      "chrome",
+      "jest",
+      "@types/node"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "dashboard/src/*"
+      ],
+      "@extension/*": [
+        "src/extension/*"
+      ],
+      "@tests/*": [
+        "tests/*"
+      ]
+    }
+  },
+  "include": [
+    "src/extension/**/*.js",
+    "src/extension/**/*.jsx",
+    "tests/ai-integration.test.js",
+    "tests/ai-service-mock.js",
+    "tests/ai-service.test.js",
+    "tests/competitor-analyzer.test.js",
+    "tests/competitor-comparison.test.js",
+    "tests/content.test.js",
+    "tests/currency-manager.test.js",
+    "tests/error-handling.test.js",
+    "tests/export-service.test.js",
+    "tests/keyword-analysis.test.js",
+    "tests/overlay.test.js",
+    "tests/performance-analysis-service.js",
+    "tests/performance-analysis.test.js",
+    "tests/performance.test.js",
+    "tests/profit-calculation.test.js",
+    "tests/recommendation-service.test.js",
+    "tests/security.test.js",
+    "tests/setup.js",
+    "tests/upload-workflow.test.js",
+    "tests/e2e/**/*.js",
+    "*.config.js",
+    "*.config.ts",
+    "types/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    "dashboard/**/*.ts",
+    "dashboard/**/*.tsx",
+    "dashboard-vite/**/*",
+    "demo/**/*",
+    "tests/dashboard-integration.test.js",
+    "tests/ocr-service.test.js",
+    "tests/user-management.test.js"
+  ]
+}

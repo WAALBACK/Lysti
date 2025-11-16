@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FF6600" />
+    <title>Lysti - Chrome Extension</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="#" class="logo">Lysti<img src="favicon.png" alt="Ecolist Logo" /></a>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+        <a href="#" class="install-btn">📥 Install Extension</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>
+            Optimize Your Jumia Store with
+            <span class="highlight">AI Power</span>
+          </h1>
+          <p class="hero-subtitle">
+            An AI powered Extension that helps e-commerce vendors generate
+            better<br />Titles, Descriptions, Highlights, analyze competitors,
+            track trends, and optimize pricing. All in one platform to optimize
+            your Sales.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-primary install-extension-btn">
+              📥 Add to Chrome - Free
+            </button>
+            <a href="#demo" class="btn-secondary">👀 See How It Works</a>
+          </div>
+          <p class="hero-note">
+            ⭐ Free tier: 10 AI descriptions, 5 competitor analyses, 10 trend
+            checks per month
+          </p>
+        </div>
+      </section>
+
+      <section id="demo" class="demo-section">
+        <div class="container">
+          <div class="demo-header">
+            <h2>See How Lysti Works</h2>
+            <p>
+              Watch our quick tutorial or browse through step-by-step images to
+              learn how to use the Lysti extension effectively.
+            </p>
+          </div>
+          <div class="video-demo">
+            <div class="video-container">
+              <div class="video-placeholder" id="videoPlaceholder">
+                <div class="video-thumbnail">
+                  <img
+                    src="https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg"
+                    alt="Lysti Tutorial Video"
+                  />
+                  <div class="play-button" id="playButton">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                      <circle
+                        cx="30"
+                        cy="30"
+                        r="30"
+                        fill="rgba(255,255,255,0.9)"
+                      />
+                      <path d="M23 20L40 30L23 40V20Z" fill="#6366f1" />
+                    </svg>
+                  </div>
+                </div>
+                <h3>How to Use Lysti Extension</h3>
+                <p>
+                  Learn how to optimize your product listings in under 3 minutes
+                </p>
+              </div>
+              <video class="demo-video hidden" id="demoVideo" controls>
+                <source
+                  src="https://www.pexels.com/download/video/31836983/"
+                  type="video/mp4"
+                />
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="image-gallery">
+              <div class="gallery-header">
+                <h3>Step-by-Step Guide</h3>
+                <div class="gallery-controls">
+                  <button class="prev-btn" id="prevBtn">
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                      />
+                    </svg>
+                    Previous
+                  </button>
+                  <span class="step-counter" id="stepCounter">1 of 5</span>
+                  <button class="next-btn" id="nextBtn">
+                    Next
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gallery-container">
+                <div class="gallery-slide active" data-step="1">
+                  <img
+                    src="https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg"
+                    alt="Step 1: Install Extension"
+                  />
+                  <div class="slide-content">
+                    <h4>Step 1: Install Extension</h4>
+                    <p>
+                      Add  to your Chrome browser from the Chrome Web
+                      Store with just one click.
+                    </p>
+                  </div>
+                </div>
+                <div class="gallery-slide" data-step="2">
+                  <img
+                    src="https://images.pexels.com/photos/127673/pexels-photo-127673.jpeg"
+                    alt="Step 2: Navigate to Product Page"
+                  />
+                  <div class="slide-content">
+                    <h4>Step 2: Navigate to Product Page</h4>
+                    <p>
+                      Go to any e-commerce site and open a product listing you
+                      want to optimize.
+                    </p>
+                  </div>
+                </div>
+                <div class="gallery-slide" data-step="3">
+                  <img
+                    src="https://images.pexels.com/photos/574070/pexels-photo-574070.jpeg"
+                    alt="Step 3: Activate Lysti AI"
+                  />
+                  <div class="slide-content">
+                    <h4>Step 3: Activate Lysti <
+                      /h4>
+                    <p>
+                      Click on the Lysti extension icon to open the floating
+                      widget with AI tools.
+                    </p>
+                  </div>
+                </div>
+                <div class="gallery-slide" data-step="4">
+                  <img
+                    src="https://images.pexels.com/photos/3184611/pexels-photo-3184611.jpeg"
+                    alt="Step 4: Generate Content"
+                  />
+                  <div class="slide-content">
+                    <h4>Step 4: Generate AI Content</h4>
+                    <p>
+                      Use our AI tools to generate optimized titles,
+                      descriptions, and analyze competitors.
+                    </p>
+                  </div>
+                </div>
+                <div class="gallery-slide" data-step="5">
+                  <img
+                    src="https://images.pexels.com/photos/590016/pexels-photo-590016.jpg"
+                    alt="Step 5: Copy and Apply"
+                  />
+                  <div class="slide-content">
+                    <h4>Step 5: Copy and Apply</h4>
+                    <p>
+                      Copy the generated content and apply it to your product
+                      listings for better performance.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="container">
+          <h2>6 Powerful AI Tools in One Extension</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">📝</div>
+              <h3>AI Product Optimizer</h3>
+              <p>
+                Auto-generate SEO-friendly titles, descriptions, Highlights, and
+                key features.With keyword optimization and character limit
+                warnings.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">SEO Optimized</span>
+                <span class="tag">Keyword Suggestions</span>
+                <span class="tag">Fast Copy</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📸</div>
+              <h3>Competitor Insights</h3>
+              <p>
+                Discover pricing trends, product positioning, and competitor
+                strategies to stay ahead in your niche.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">Real-Time Tracking</span>
+                <span class="tag">Pricing Trends</span>
+                <span class="tag">Competitor Gaps</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📈</div>
+              <h3>Market Trend Analysis</h3>
+              <p>
+                Real-time market trend analysis for product validation. Get
+                trend scores, seasonal patterns, regional interest, and timing
+                recommendations.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">Regional Demand</span>
+                <span class="tag">Seasonal Patterns</span>
+                <span class="tag">Growth Forecasts</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💰</div>
+              <h3>Dynamic Pricing Assistant</h3>
+              <p>
+                AI-powered pricing recommendations based on competitor analysis,
+                market positioning, and profit optimization with dynamic pricing
+                suggestions.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">Profit Optimization</span>
+                <span class="tag">Market Positioning</span>
+                <span class="tag">Break-even Analysis</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🎯</div>
+              <h3>Advanced Seller Dashboard</h3>
+              <p>
+                Manage products, view reports, track performanceand get
+                personalized growth recommendations all in one place.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">Cross-platform</span>
+                <span class="tag">Smart Alerts</span>
+                <span class="tag">Easy Management</span>
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3>Smart Profit Calculator</h3>
+              <p>
+                Complete cost and profit analysis with multi-cost inputs,
+                automatic platform commission calculation, and currency
+                conversion support.
+              </p>
+              <div class="feature-tags">
+                <span class="tag">Calculation Made Simple</span>
+                <span class="tag">Smart Auto-Detection</span>
+                <span class="tag">Always Accurate</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <h2>Choose Your Plan</h2>
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <div class="plan-name">Free</div>
+              <div class="plan-price">$0</div>
+              <div class="plan-period">Forever free</div>
+              <ul class="plan-features">
+                <li>10 AI descriptions per month</li>
+                <li>5 competitor analyses per month</li>
+                <li>10 trend checks per month</li>
+                <li>Basic profit calculator</li>
+                <li>Standard overlay features</li>
+              </ul>
+              <button class="btn-primary plan-button">Get Started Free</button>
+            </div>
+            <div class="pricing-card featured">
+              <div class="plan-name">Professional</div>
+              <div class="plan-price">$2</div>
+              <div class="plan-period">per month</div>
+              <ul class="plan-features">
+                <li>Unlimited AI descriptions</li>
+                <li>Unlimited competitor analyses</li>
+                <li>Unlimited trend analysis</li>
+                <li>Advanced profit optimization</li>
+                <li>Priority support</li>
+                <li>Export functionality</li>
+                <li>Advanced templates</li>
+              </ul>
+              <button class="btn-primary plan-button">Start Free Trial</button>
+            </div>
+            <div class="pricing-card">
+              <div class="plan-name">Enterprise</div>
+              <div class="plan-price">$4</div>
+              <div class="plan-period">per month</div>
+              <ul class="plan-features">
+                <li>Everything in Professional</li>
+                <li>Bulk processing features</li>
+                <li>API access (coming soon)</li>
+                <li>White-label options</li>
+                <li>Custom integrations</li>
+                <li>Dedicated support</li>
+              </ul>
+              <button class="btn-primary plan-button">Contact Sales</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="support" class="support">
+        <div class="container">
+          <h2>Need Help?</h2>
+          <p>
+            If you have any questions or need assistance, please reach out to
+            our support team.
+          </p>
+          <a href="mailto:support@example.com" class="btn-secondary"
+            >Contact Support</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

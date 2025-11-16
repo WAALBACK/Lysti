@@ -1,0 +1,344 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// NextAuth.js models
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  hashedPassword String?
+  role          String    @default("user")
+  countryCode   String    @default("KE")
+  currency      String    @default("KES")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts Account[]
+  sessions Session[]
+  sellerData SellerData[]
+  notifications Notification[]
+  notificationPreferences NotificationPreference[]
+  competitorListings CompetitorListing[]
+  sellerListings SellerListing[]
+  screenshotOCRs ScreenshotOCR[]
+  vendorCenterData VendorCenterData[]
+  marketplaceData MarketplaceData[]
+  scrapingSessions ScrapingSession[]
+  dataValidationLogs DataValidationLog[]
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Application models
+model SellerData {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String   // 'competitor_analysis', 'product_history', 'report'
+  data        Json     // Encrypted JSON data
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+}
+
+// Notification system models
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String   // 'account_security', 'system_error', 'activity_export', 'subscription_plan'
+  title       String
+  message     String
+  priority    String   @default("medium") // 'low', 'medium', 'high'
+  isRead      Boolean  @default(false)
+  isDismissed Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  metadata    Json?    // Additional data like download links, device info, etc.
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([userId, createdAt])
+}
+
+model NotificationPreference {
+  id               String  @id @default(cuid())
+  userId           String
+  notificationType String  // 'account_security', 'system_error', 'activity_export', 'subscription_plan'
+  emailEnabled     Boolean @default(true)
+  inAppEnabled     Boolean @default(true)
+  autoDismiss      Boolean @default(false)
+  autoDismissDelay Int?    // Delay in minutes for auto-dismiss
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, notificationType])
+}
+
+// Application-specific models for Jumia Seller Optimizer
+
+model Category {
+  id               String @id @default(cuid())
+  name             String @unique
+  commissionPercent Float
+  currencyCode     String @default("KES")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Relations
+  competitorListings CompetitorListing[]
+  sellerListings     SellerListing[]
+
+  @@map("categories")
+}
+
+model CompetitorListing {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  brand       String?
+  price       Float
+  imageUrl    String?
+  sellerName  String?
+  rating      Float?
+  reviewCount Int?
+  badges      Json?    // Array of badge strings
+  categoryId  String
+  sourceUrl   String
+  scrapedAt   DateTime @default(now())
+  userId      String   // User who initiated the scrape
+
+  // Relations
+  category Category @relation(fields: [categoryId], references: [id])
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, categoryId])
+  @@index([scrapedAt])
+  @@map("competitor_listings")
+}
+
+model SellerListing {
+  id           String   @id @default(cuid())
+  userId       String
+  title        String
+  description  String?
+  sku          String?
+  costs        Json     // {buyingPrice, shippingCost, packagingCost}
+  desiredPrice Float?
+  globalPrice  Float?
+  categoryId   String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  category     Category          @relation(fields: [categoryId], references: [id])
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recommendations Recommendation[]
+
+  @@index([userId, categoryId])
+  @@map("seller_listings")
+}
+
+model ScreenshotOCR {
+  id             String   @id @default(cuid())
+  userId         String
+  rawText        String   // Raw OCR text (encrypted)
+  extractedJson  Json?    // Extracted structured data
+  status         String   @default("pending_review") // 'pending_review', 'approved', 'rejected'
+  filePath       String?  // Path to stored screenshot
+  reviewExpiresAt DateTime // Auto-delete after 7 days
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([reviewExpiresAt])
+  @@map("screenshot_ocr")
+}
+
+model Recommendation {
+  id               String   @id @default(cuid())
+  sellerListingId  String
+  recommendedPrice Float
+  reasoning        String
+  alternatives     Json?    // Array of alternative price suggestions
+  aiProvider       String   @default("openai") // 'openai', 'claude', 'mock'
+  confidence       Float?
+  createdAt        DateTime @default(now())
+
+  // Relations
+  sellerListing SellerListing @relation(fields: [sellerListingId], references: [id], onDelete: Cascade)
+
+  @@index([sellerListingId])
+  @@map("recommendations")
+}
+
+// Scraped Data Models
+
+model VendorCenterData {
+  id        String   @id @default(cuid())
+  userId    String
+  shopName  String?
+  orders    Json     // Array of order objects {orderNumber, price, currency, date}
+  products  Json     // Array of product objects {name, salePrice, originalPrice, currency, quantity, visible, active, sellerSKU}
+  promotions Json?   // Promotions data {revenue, topContributors, highlightProducts}
+  scrapedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, scrapedAt])
+  @@map("vendor_center_data")
+}
+
+model MarketplaceData {
+  id       String   @id @default(cuid())
+  userId   String?  // Optional - can be scraped without user context
+  region   String   // 'nigeria', 'kenya', 'uganda', etc.
+  domain   String   // 'jumia.com.ng', 'jumia.co.ke', etc.
+  products Json     // Array of product objects with full marketplace data
+  scrapedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scrapingSessions ScrapingSession[]
+  scrapedProducts ScrapedProduct[]
+
+  @@index([region, scrapedAt])
+  @@index([userId, scrapedAt])
+  @@map("marketplace_data")
+}
+
+model ScrapingSession {
+  id             String   @id @default(cuid())
+  userId         String
+  type           String   // 'vendorcenter' or 'marketplace'
+  domain         String   // Domain being scraped
+  status         String   // 'active', 'completed', 'failed', 'paused'
+  startTime      DateTime @default(now())
+  endTime        DateTime?
+  itemsScraped   Int      @default(0)
+  errors         Json     // Array of error objects {type, message, timestamp}
+  rateLimit      Json     // Rate limiting data {requestsPerMinute, currentRequests, resetTime}
+  marketplaceDataId String? // Link to marketplace data if applicable
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  marketplaceData MarketplaceData? @relation(fields: [marketplaceDataId], references: [id], onDelete: SetNull)
+
+  @@index([userId, type, status])
+  @@index([status, startTime])
+  @@map("scraping_sessions")
+}
+
+model ScrapedProduct {
+  id                String   @id @default(cuid())
+  marketplaceDataId String
+  productId         String   // External product ID from marketplace
+  title             String
+  originalPrice     Float
+  discountedPrice   Float?
+  discountPercentage Float?
+  currency          String
+  verifiedRating    Float?
+  reviewCount       Int?
+  flashSale         Boolean  @default(false)
+  description       String?
+  specifications    Json?    // Key-value pairs of specifications
+  technicalSheet    Json?    // Technical specifications
+  mainFeatures      Json?    // Array of main features
+  keyFeatures       Json?    // Array of key features
+  whatsInTheBox     Json?    // Array of items in the box
+  unitsRemaining    Int?
+  specialOffers     Json?    // Array of special offers
+  reviews           Json?    // Array of review objects
+  images            Json?    // Array of image URLs
+  category          String?
+  seller            String?
+  sourceUrl         String
+  scrapedAt         DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relations
+  marketplaceData MarketplaceData @relation(fields: [marketplaceDataId], references: [id], onDelete: Cascade)
+
+  @@index([marketplaceDataId, productId])
+  @@index([category, scrapedAt])
+  @@index([seller, scrapedAt])
+  @@map("scraped_products")
+}
+
+model DataValidationLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  dataType    String   // 'vendorcenter', 'marketplace', 'product'
+  dataId      String   // ID of the related data record
+  validationRules Json // Array of validation rules applied
+  validationResults Json // Results of validation checks
+  isValid     Boolean
+  errors      Json?    // Array of validation errors
+  warnings    Json?    // Array of validation warnings
+  createdAt   DateTime @default(now())
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([dataType, isValid])
+  @@index([userId, createdAt])
+  @@map("data_validation_logs")
+}

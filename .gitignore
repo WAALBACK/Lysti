@@ -1,0 +1,122 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# Production
+build/
+dist/
+out/
+
+# Misc
+.DS_Store
+*.pem
+Thumbs.db
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Next.js
+dashboard/.next/
+dashboard/out/
+dashboard/.vercel
+dashboard/.turbo
+
+# Prisma
+dashboard/prisma/*.db
+dashboard/prisma/*.db-journal
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Package managers
+.npm
+.yarn-integrity
+
+# Chrome Extension
+*.crx
+*.pem
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+# Build artifacts
+*.map
+*.min.js
+*.min.css
+
+# Dashboard Vite (to be removed)
+dashboard/dashboard-vite/dist/
+dashboard/dashboard-vite/node_modules/
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Lock files (keep only one)
+package-lock.json
+!dashboard/package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Firebase Emulators
+.firebase/
+
+# Cursor IDE
+.cursor/
+
+# Additional modern ignores
+.env.backup
+.vercel

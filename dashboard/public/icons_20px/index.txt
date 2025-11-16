@@ -1,0 +1,13 @@
+Icon list (20px safe-zone, 24px viewBox, stroke 2, round caps):
+- home.svg
+- optimize.svg
+- compare.svg
+- compare-products.svg
+- upload.svg
+- upload-data.svg
+- settings.svg
+- plans.svg
+- report.svg
+
+
+
